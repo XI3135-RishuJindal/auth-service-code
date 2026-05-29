@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:15:///authdb_test
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${spring.embedded.kafka.brokers:localhost:9092}
+
+jwt:
+  private-key: |
+    -----BEGIN PRIVATE KEY-----
+    # TEST KEY ONLY — NEVER USE IN PRODUCTION
+    # Generate with: openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048
+    -----END PRIVATE KEY-----
+  public-key: |
+    -----BEGIN PUBLIC KEY-----
+    # TEST PUBLIC KEY ONLY
+    -----END PUBLIC KEY-----
+  access-token-ttl-minutes: 15
+  refresh-token-ttl-days: 7
+  reset-token-ttl-hours: 1
+
+logging:
+  level:
+    root: WARN
+    com.ecommerce.authservice: DEBUG
